@@ -26,6 +26,8 @@ def run():
     makedirs("/output", exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as target:
         target.write(text)
+    with open(OUT, encoding="utf-8") as check:
+        assert check.read() == text, "written entry must match the pitch exactly"
     print(text)
 
 
